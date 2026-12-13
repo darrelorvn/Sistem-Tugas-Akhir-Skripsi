@@ -21,6 +21,10 @@ Route::get('/', function () {
     return redirect()->route('mahasiswa.index');
 });
 
+Route::get('/api/dosen', function () {
+    return \App\Models\Dosen::all();
+});
+
 // Redirect ke mahasiswa (kalo bukan admin)
 Route::get('/dashboard', function (Request $request) { 
     if (! $request->user()->hasRole('admin')) {         
